@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+faster-whisper>=1.1,<2
+imageio-ffmpeg>=0.6,<1
+av>=12,<17

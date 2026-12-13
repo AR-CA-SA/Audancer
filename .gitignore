@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Generated binaries, models and media
+*.exe
+*.dll
+*.log
+models/
+.cache/
+outputs/
+uploads/
+temp/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3

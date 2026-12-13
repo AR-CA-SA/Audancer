@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Auto Speech Editor - browser UI.
+
+  Served by app.py at "/". Styles live in style.css and behaviour in app.js
+  (plain JavaScript, no framework). Both are served from /web/.
+-->
+<html lang="en">
+<head>
+
+
+
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bitcount+Grid+Double:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+</style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bitcount+Grid+Double:wght@100..900&display=swap');
+</style>
+
+
+
+
+  <!--
+    Per-session API key. app.py replaces the __TOKEN__ placeholder with a
+    random secret each time this page is served; app.js sends it with every
+    /api/ request.
+  -->
+  <meta name="editor-key" content="__TOKEN__">
+  <title>Auto Speech Editor</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <main>
+    <h1 class="title_font"></h1>
+    <p>Erase speech pauses and repeated words from your videos locally. The original recordings stay unmodified</p>
+
+    <!-- Step 1: choose the clips and their order -->
+    <section>
+      <h2>1. Timeline</h2>
+      <div id="drop">
+        Drop video files here or
+        <input id="pick" type="file" multiple accept="video/*,.mkv,.mov">
+      </div>
+      <!-- Filled by render() in app.js: one card per clip -->
+      <div id="timeline"></div>
+      <small>Drag clips to reorder, or use the arrow buttons. Clips are joined in this order.</small>
+    </section>
+
+    <!-- Step 2: settings and start button -->
+    <section>
+      <h2>2. AI Auto Edit</h2>
+      <label>Language
+        <select id="lang">
+          <option value="auto">Auto</option>
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+        </select>
+      </label>
+      <label>Pause threshold
+        <input id="threshold" type="number" min=".2" max="30" step=".2" value="0.2" style="width:65px">
+        seconds
+      </label>
+      <label><input id="repeats" type="checkbox" checked> Remove repeated words and phrases</label>
+      <p><button class="primary" id="go">AI Auto Edit</button></p>
+      <!-- Progress / error messages from the server -->
+      <p id="status">Ready</p>
+    </section>
+
+    <!-- Step 3: preview the result and download it -->
+    <section>
+      <h2>3. Review and export</h2>
+      <video id="preview" controls></video>
+      <p id="summary"></p>
+      <details>
+        <summary>Detected cuts</summary>
+        <div id="cuts"></div>
+      </details>
+      <p><button id="save" disabled>Download edited MP4</button></p>
+      <small>Review before saving. Closing the server discards the preview.</small>
+    </section>
+  </main>
+
+  <!-- Loaded last so all the elements above already exist. -->
+  <script src="/web/app.js"></script>
+</body>
+</html>
